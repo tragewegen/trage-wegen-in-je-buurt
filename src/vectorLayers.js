@@ -13,17 +13,20 @@ import {transformExtent_tolb72} from './components/tools';
 //Trage wegen
 ///info: https://geoservices.vlaamsbrabant.be/TrageWegen/MapServer/WFSServer?service=wfs&request=GetCapabilities&version=1.1.0
 const tragewegen_wfs = new VectorSource({
-    format: new GML3(), // GML because ESRI does noet support GeoJSON
-    url: function (extent) {
-      let typeName = 'dataservices_TrageWegen:F_TrageWegen';
-      let outputFormat = "GML3";
-      let uri = "https://geoservices.vlaamsbrabant.be/TrageWegen/MapServer/WFSServer?" + 
-      `service=wfs&version=2.0.0&request=GetFeature&typeName=${typeName}&outputFormat=${outputFormat}&srsname=EPSG:3857&`+
-      `bbox=${extent.join(',')},EPSG:3857`;
-      return uri;
-    },
-    strategy: bbox,
-  });
+  format: new GML3(),
+  url: function (extent) {
+    const typeName = 'dataservices_TrageWegen:Trage_Wegen_';
+    return (
+      'https://geoservices.vlaamsbrabant.be/TrageWegen/MapServer/WFSServer?' +
+      'service=WFS&version=1.1.0&request=GetFeature&' +
+      `typeName=${typeName}&` +
+      'outputFormat=GML3&' +
+      'srsname=EPSG:3857&' +
+      `bbox=${extent.join(',')},EPSG:3857`
+    );
+  },
+  strategy: bbox,
+});
  
 //styling functie voor trage wegen
 function tragewegen_stl(feature, resolution) {
